@@ -1,0 +1,315 @@
+# Vehicle X-Ray 3D Blueprint — Development Context
+
+This document is the persistent project brief for developers and AI coding assistants. Read it before modifying the project. It defines the intended product, current scope, architecture direction, constraints, and development rules.
+
+---
+
+## 1. Product identity
+
+**Project name:** Vehicle X-Ray 3D Blueprint  
+**Short description:** An Iron Man-inspired interactive 3D vehicle exploration application.  
+**Initial target:** Motorcycle. Cars may be added after the motorcycle workflow is stable.  
+**Primary experience:** Explore a vehicle as a 3D assembly, reveal selected internal structures, select components, and understand their function.
+
+The visual inspiration is a futuristic holographic engineering workspace. Do not copy copyrighted film UI assets, logos, character designs, or exact interface artwork. Create an original technical interface with a dark background, restrained cyan/blue highlights, readable labels, and clear engineering-style panels.
+
+## 2. Product goals
+
+A user should be able to:
+1. Choose a supported vehicle/model.
+2. View its 3D representation.
+3. Rotate, pan, zoom, and reset the camera.
+4. Switch between normal, X-Ray, blueprint/wireframe, and exploded modes.
+5. Select a part by clicking the 3D model or its component-tree entry.
+6. See the selected part highlighted.
+7. Read the part's name, role, parent assembly, and available technical information.
+8. Eventually ask an AI assistant questions about the selected part, with source-backed answers.
+
+Prioritize reliable interactions and clear information over visual effects.
+
+## 3. Scope boundaries
+
+### In scope
+- Interactive 3D vehicle viewing.
+- Motorcycle-first development.
+- Component hierarchy and part selection.
+- X-Ray transparency.
+- Exploded-view offsets.
+- Blueprint/wireframe rendering.
+- Component inspector.
+- Accurate external 3D assets in a later phase.
+- Evidence-grounded AI explanations in a later phase.
+- Optional image-based vehicle identification in a later phase.
+
+### Out of scope for the initial prototype
+- Real-time X-ray scanning of a physical vehicle.
+- Reconstructing exact hidden internals from one exterior photograph.
+- Claiming an illustrative model is OEM CAD.
+- Unverified repair instructions or engineering specifications.
+- Training a custom vision model before a working 3D workflow exists.
+- Building a large multi-vehicle catalogue before one vehicle is stable.
+
+## 4. Critical technical truth
+
+A photograph contains only visible image information. It cannot reveal exact hidden parts, internal dimensions, assembly constraints, or the true internal layout. Image recognition may suggest a vehicle identity or classify visible components, but exact internal exploration needs a suitable CAD/3D asset or verified engineering data.
+
+Always label uncertain or illustrative content. Never describe estimated geometry as an authentic engineering blueprint.
+
+## 5. Phased delivery plan
+
+### Phase 1 — Interactive prototype
+Deliver:
+- One procedural/illustrative motorcycle.
+- Three.js scene and camera controls.
+- Part selection and highlighting.
+- Component tree with search.
+- Component inspector with basic descriptions.
+- X-Ray mode.
+- Exploded mode.
+- Blueprint/wireframe mode.
+- Reset camera and usable responsive layout.
+
+Acceptance checks:
+- App starts using the documented commands.
+- No uncaught browser console errors during normal use.
+- Camera controls work without interfering with UI controls.
+- Clicking a part selects the correct part.
+- Selecting a tree item selects/highlights the same part.
+- Inspector content always matches the selected part.
+- Each visual mode can be toggled repeatedly without corrupting materials or scene state.
+- Reset restores a useful initial camera and model state.
+- Unsupported actions are disabled or clearly explained.
+
+### Phase 2 — Accurate 3D assets
+Deliver:
+- A chosen vehicle make/model/year.
+- A legally usable model file, preferably GLB/glTF.
+- A documented node/mesh naming convention.
+- Part metadata mapped to mesh identifiers.
+- Real assembly hierarchy.
+- Verified exploded offsets or staged animation data.
+- Model-specific documentation.
+
+Do not assume every downloaded GLB contains separated components. Inspect the scene graph first. If the model is one fused mesh, component-level selection and exploded view may require a different asset or a Blender preparation workflow.
+
+### Phase 3 — AI assistant with retrieval
+Deliver:
+- FastAPI backend.
+- Vehicle and component identifiers passed from frontend.
+- Trusted document ingestion pipeline.
+- Retrieval-augmented generation (RAG).
+- Answers with source titles/sections/page references where available.
+- Explicit uncertainty handling.
+
+Answer policy:
+- Ground claims in retrieved sources.
+- Keep the selected vehicle make/model/year in context.
+- Do not mix specifications across model years or variants.
+- If no reliable source is retrieved, say the information could not be verified.
+- Do not invent torque values, clearances, capacities, wiring details, or repair procedures.
+- Distinguish general educational explanations from service instructions.
+
+### Phase 4 — Image-based recognition
+Deliver:
+- Image upload validation and safe file handling.
+- Recognition of visible features / likely model.
+- Confidence display and user confirmation.
+- Matching to a model asset only if available.
+- Clear notice that image recognition does not reveal hidden internals.
+
+### Phase 5 — Advanced experience
+Potential features:
+- Guided assembly/disassembly animation.
+- Voice commands.
+- Saved sessions and bookmarks.
+- AR mode.
+Only begin after core 3D and model-data workflows are stable.
+
+## 6. Recommended frontend architecture
+
+Keep responsibilities separated:
+
+- `Viewer`: owns Three.js renderer, scene, camera, controls, model lifecycle.
+- `VehicleModel`: loads or constructs the active vehicle scene.
+- `PartPicker`: converts raycast hits into stable part IDs.
+- `ComponentTree`: displays hierarchy and forwards selection.
+- `Inspector`: displays metadata for the selected part.
+- `ViewerToolbar`: controls visual modes and camera reset.
+- `VehicleData`: stores vehicle identity, part hierarchy, descriptions, and asset references.
+- `ModelLoader`: loads GLB/glTF assets and reports load errors.
+
+Avoid putting all application logic in one large component as the project grows.
+
+## 7. Suggested part data model
+
+Use stable IDs. Do not use display names as the only identifiers.
+
+```js
+const vehicle = {
+  id: "demo-motorcycle",
+  make: "Illustrative",
+  model: "Prototype Motorcycle",
+  year: null,
+  accuracy: "illustrative",
+  asset: null,
+  parts: [
+    {
+      id: "engine",
+      name: "Engine",
+      parentId: null,
+      meshNames: ["engine"],
+      description: "Illustrative engine assembly.",
+      function: "Produces mechanical power.",
+      sourceIds: [],
+      children: []
+    }
+  ]
+};
+```
+
+This is a schema example only. Populate it with verified data when a real vehicle is selected. Do not fabricate make/model/year or technical specifications.
+
+Recommended metadata fields:
+- `id`
+- `name`
+- `parentId`
+- `meshNames` or explicit node IDs
+- `description`
+- `function`
+- `material` (only if known)
+- `specifications` (with units and source)
+- `sourceIds`
+- `accuracy` / confidence marker
+
+## 8. 3D implementation rules
+
+- Prefer GLB/glTF for runtime assets.
+- Preserve a mapping from scene node names/IDs to part IDs.
+- Use raycasting for selection.
+- Keep a single source of truth for selected part state.
+- Store original transforms and materials so visual modes can be reversed reliably.
+- Avoid repeatedly cloning materials on every render or effect update.
+- Dispose of geometries, materials, textures, and renderers when appropriate.
+- Handle model-load failures with a visible error and retry path.
+- Use actual model hierarchy for exploded view whenever possible.
+- If geometry is illustrative, label exploded offsets as visual separation rather than measured assembly data.
+- Avoid applying global wireframe/transparency changes in a way that permanently mutates source materials.
+
+## 9. X-Ray and exploded-view behavior
+
+### X-Ray
+- Decide which parts are outer panels/bodywork and which remain visible.
+- Save original material properties before changing opacity/transparency.
+- Restore original values when X-Ray is disabled.
+- Ensure depth writing/render order is handled to avoid confusing visual artifacts.
+- Make it possible to isolate or fade selected assemblies later.
+
+### Exploded view
+- Define a base transform and an exploded transform per component or assembly.
+- Interpolate between transforms using a normalized progress value from 0 to 1.
+- Do not accumulate offsets each time the user toggles the mode.
+- Reset to original transforms when progress returns to 0.
+- Use engineering-derived offsets only when verified data exists; otherwise mark offsets as illustrative.
+
+## 10. AI/RAG backend design
+
+Suggested future API:
+- `GET /vehicles`
+- `GET /vehicles/{vehicle_id}`
+- `GET /vehicles/{vehicle_id}/parts`
+- `GET /parts/{part_id}`
+- `POST /assistant/ask`
+
+Example request shape:
+```json
+{
+  "vehicle_id": "verified-vehicle-id",
+  "part_id": "engine",
+  "question": "What does this component do?"
+}
+```
+
+Example response shape:
+```json
+{
+  "answer": "A source-grounded explanation...",
+  "sources": [
+    {
+      "title": "Document title",
+      "section": "Relevant section",
+      "page": 12
+    }
+  ],
+  "confidence": "supported"
+}
+```
+
+Do not return a fabricated citation. If no supporting passage is found, return an explicit insufficient-evidence status.
+
+## 11. Image upload and privacy
+
+- Validate file type and size on both client and server.
+- Do not execute uploaded files.
+- Avoid storing images unless required and clearly disclosed.
+- If stored, define retention and deletion behavior.
+- Do not infer personal identity from people who may appear in an uploaded image.
+- Explain what the recognition feature can and cannot determine.
+
+## 12. Testing checklist
+
+### Functional
+- App starts and builds.
+- Model loads and camera controls work.
+- Component-tree selection and 3D selection stay synchronized.
+- Search filters correctly.
+- Inspector updates correctly.
+- X-Ray on/off restores materials.
+- Exploded view on/off restores transforms.
+- Blueprint mode on/off restores materials.
+- Reset camera and reset model state work.
+
+### Robustness
+- Missing model file shows a useful error.
+- Unknown mesh names do not crash selection.
+- Empty search has a clear state.
+- Rapid mode toggling does not progressively alter the model.
+- Repeated mount/unmount does not leak WebGL resources.
+- Responsive layout remains usable on smaller screens.
+
+### Content accuracy
+- Illustrative data is labelled.
+- Vehicle-specific data includes make/model/year context.
+- Technical claims have traceable sources.
+- Unknown specifications remain unknown.
+
+## 13. Instructions for AI coding assistants
+
+When working on this repository:
+
+1. Inspect the existing files before editing.
+2. Preserve working features; do not rewrite the whole application without a clear reason.
+3. Make small, testable changes.
+4. Explain which files will change before large refactors.
+5. Use stable component/part IDs.
+6. Keep UI, 3D scene logic, and vehicle data separate as the codebase grows.
+7. Run available checks (`npm install` if needed, `npm run build`, and manual browser testing when possible).
+8. Report exactly which checks were run and which were not.
+9. Never claim that a build or feature was tested unless it was actually tested.
+10. Do not add backend/AI complexity during Phase 1 unless explicitly requested.
+11. Do not add external 3D models, manuals, or datasets without checking their licenses and provenance.
+12. Keep technical explanations beginner-friendly and provide exact commands for Windows when useful.
+
+## 14. Recommended next development task
+
+**Stabilize the Phase 1 motorcycle prototype.**
+
+Work in this order:
+1. Inspect the current code and run it.
+2. Fix build/runtime errors.
+3. Verify the selection state and part metadata mapping.
+4. Make X-Ray, blueprint, and exploded modes reversible and safe under repeated toggling.
+5. Separate part metadata into a data module.
+6. Add a clean model-loader boundary for future GLB/glTF assets.
+7. Update the README with only verified setup and behavior.
+
+Do not begin with computer vision or the AI assistant. A stable, well-structured 3D viewer is the foundation for the rest of the product.
