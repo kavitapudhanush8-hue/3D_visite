@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
+from ..core.config import get_settings
 from ..core.security import create_access_token, hash_password, verify_password
 from ..database.session import get_db
 from ..models.db_models import RevokedToken, User
@@ -25,19 +26,35 @@ def register(
             detail="Unable to register with the provided credentials.",
         )
 
+    settings = get_settings()
+    assigned_role = (
+        "admin" if payload.email.lower() in settings.admin_email_list else "user"
+    )
     user = User(
         email=payload.email.lower(),
         username=payload.username,
         password_hash=hash_password(payload.password),
+        role=assigned_role,
     )
     db.add(user)
     db.commit()
     db.refresh(user)
 
+    settings = get_settings()
+    if user.email.lower() in settings.admin_email_list and user.role != "admin":
+        user.role = "admin"
+        db.commit()
+        db.refresh(user)
+
     token, _jti, _exp = create_access_token(user.id, user.email)
     return AuthResponse(
         access_token=token,
-        user=UserPublic(id=user.id, email=user.email, username=user.username),
+        user=UserPublic(
+            id=user.id,
+            email=user.email,
+            username=user.username,
+            role=user.role or "user",
+        ),
     )
 
 
@@ -54,10 +71,21 @@ def login(
             detail="Invalid email or password.",
         )
 
+    settings = get_settings()
+    if user.email.lower() in settings.admin_email_list and user.role != "admin":
+        user.role = "admin"
+        db.commit()
+        db.refresh(user)
+
     token, _jti, _exp = create_access_token(user.id, user.email)
     return AuthResponse(
         access_token=token,
-        user=UserPublic(id=user.id, email=user.email, username=user.username),
+        user=UserPublic(
+            id=user.id,
+            email=user.email,
+            username=user.username,
+            role=user.role or "user",
+        ),
     )
 
 
@@ -79,4 +107,9 @@ def logout(
 @router.get("/me", response_model=UserPublic)
 def me(auth: tuple[User, dict] = Depends(get_current_user)) -> UserPublic:
     user, _claims = auth
-    return UserPublic(id=user.id, email=user.email, username=user.username)
+    return UserPublic(
+        id=user.id,
+        email=user.email,
+        username=user.username,
+        role=user.role or "user",
+    )

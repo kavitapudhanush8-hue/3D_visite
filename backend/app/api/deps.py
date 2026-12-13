@@ -53,3 +53,15 @@ def get_current_user(
             detail="Account not found.",
         )
     return user, claims
+
+
+def require_admin_user(
+    auth: tuple[User, dict] = Depends(get_current_user),
+) -> tuple[User, dict]:
+    user, _claims = auth
+    if (user.role or "user") != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Administrator privileges required for this operation.",
+        )
+    return auth

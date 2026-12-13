@@ -1,9 +1,24 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { resolveApiAssetUrl } from '../services/apiClient';
 import { ModelLoadReport, VehicleDefinition } from '../types/vehicle';
 
 const ALLOWED_EXTENSIONS = ['.glb', '.gltf'];
 const MAX_ASSET_BYTES = 50 * 1024 * 1024; // 50 MB client safety cap
+
+function getTrustedOrigins(): string[] {
+  const origins = [window.location.origin];
+  try {
+    const apiBase = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api';
+    const apiOrigin = new URL(apiBase, window.location.origin).origin;
+    if (!origins.includes(apiOrigin)) {
+      origins.push(apiOrigin);
+    }
+  } catch {
+    // ignore malformed env
+  }
+  return origins;
+}
 
 export function validateModelAssetUrl(rawUrl: string): { valid: boolean; reason?: string } {
   if (!rawUrl || typeof rawUrl !== 'string') {
@@ -20,7 +35,7 @@ export function validateModelAssetUrl(rawUrl: string): { valid: boolean; reason?
     };
   }
 
-  // Restrict to relative local assets (/models/...) or same-origin URLs to prevent SSRF / untrusted remote loads.
+  // Restrict to relative local assets (/models/..., /api/assets/...) or trusted backend API origin.
   if (trimmed.startsWith('/')) {
     if (trimmed.includes('..')) {
       return { valid: false, reason: 'Path traversal sequences are not permitted.' };
@@ -30,7 +45,7 @@ export function validateModelAssetUrl(rawUrl: string): { valid: boolean; reason?
 
   try {
     const parsed = new URL(trimmed, window.location.origin);
-    if (parsed.origin !== window.location.origin) {
+    if (!getTrustedOrigins().includes(parsed.origin)) {
       return {
         valid: false,
         reason: 'Cross-origin model URLs are blocked for asset security.',
@@ -46,7 +61,7 @@ export function inspectLoadedSceneGraph(
   sceneRoot: THREE.Object3D,
   vehicle: VehicleDefinition
 ): {
-  partGroups: Record<string, THREE.Group>;
+  partGroups: Record<string, THREE.Object3D>;
   report: ModelLoadReport;
 } {
   const meshNameToPartId = new Map<string, string>();
@@ -55,7 +70,7 @@ export function inspectLoadedSceneGraph(
     meshNameToPartId.set(part.id.toLowerCase(), part.id);
   });
 
-  const partGroups: Record<string, THREE.Group> = {};
+  const partGroups: Record<string, THREE.Object3D> = {};
   const mappedSet = new Set<string>();
   const unmappedMeshNames: string[] = [];
   let totalMeshes = 0;
@@ -67,25 +82,45 @@ export function inspectLoadedSceneGraph(
       mesh.userData.baseMat = mesh.material;
 
       let matchedPartId: string | undefined;
+      let matchedNode: THREE.Object3D | null = null;
       let cursor: THREE.Object3D | null = mesh;
+
       while (cursor && !matchedPartId) {
         const key = (cursor.name || '').trim().toLowerCase();
         if (key && meshNameToPartId.has(key)) {
           matchedPartId = meshNameToPartId.get(key);
+          matchedNode = cursor;
         }
         cursor = cursor.parent;
       }
 
-      if (matchedPartId) {
+      if (matchedPartId && matchedNode) {
         mesh.userData.partId = matchedPartId;
+        matchedNode.userData.partId = matchedPartId;
+        if (!matchedNode.userData.basePosition) {
+          matchedNode.userData.basePosition = matchedNode.position.clone();
+        }
         mappedSet.add(matchedPartId);
+
         if (!partGroups[matchedPartId]) {
-          // Wrap or register parent group for transform offsets
-          const grp = new THREE.Group();
-          grp.name = matchedPartId;
-          grp.userData.partId = matchedPartId;
-          grp.userData.basePosition = grp.position.clone();
-          partGroups[matchedPartId] = grp;
+          partGroups[matchedPartId] = matchedNode;
+        } else if (partGroups[matchedPartId] !== matchedNode) {
+          // Multiple separate nodes map to the same partId: bundle under a shared wrapper group in place
+          const existing = partGroups[matchedPartId];
+          if (!existing.userData.isMultiNodeWrapper) {
+            const wrapper = new THREE.Group();
+            wrapper.name = `${matchedPartId}_group`;
+            wrapper.userData.partId = matchedPartId;
+            wrapper.userData.isMultiNodeWrapper = true;
+            wrapper.userData.basePosition = new THREE.Vector3(0, 0, 0);
+            wrapper.userData.childNodes = [existing, matchedNode];
+            partGroups[matchedPartId] = wrapper;
+          } else {
+            const list = existing.userData.childNodes as THREE.Object3D[];
+            if (!list.includes(matchedNode)) {
+              list.push(matchedNode);
+            }
+          }
         }
       } else {
         unmappedMeshNames.push(mesh.name || `unnamed_mesh_${totalMeshes}`);
@@ -125,7 +160,7 @@ export async function loadGltfVehicleModel(
   onProgress?: (percent: number) => void
 ): Promise<{
   root: THREE.Group;
-  partGroups: Record<string, THREE.Group>;
+  partGroups: Record<string, THREE.Object3D>;
   report: ModelLoadReport;
 }> {
   if (!vehicle.assetUrl) {
@@ -137,9 +172,10 @@ export async function loadGltfVehicleModel(
     throw new Error(validation.reason || 'Invalid model asset URL.');
   }
 
-  // Head check for file size cap when supported
+  const resolvedAssetUrl = resolveApiAssetUrl(vehicle.assetUrl) || vehicle.assetUrl;
+
   try {
-    const headResp = await fetch(vehicle.assetUrl, { method: 'HEAD' });
+    const headResp = await fetch(resolvedAssetUrl, { method: 'HEAD' });
     if (!headResp.ok) {
       throw new Error(`Model file could not be fetched (HTTP ${headResp.status}).`);
     }
@@ -156,7 +192,7 @@ export async function loadGltfVehicleModel(
   const loader = new GLTFLoader();
   return new Promise((resolve, reject) => {
     loader.load(
-      vehicle.assetUrl!,
+      resolvedAssetUrl,
       (gltf) => {
         const root = new THREE.Group();
         root.name = vehicle.id;

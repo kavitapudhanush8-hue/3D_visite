@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "vehicles": [
+    {
+      "id": "classic-350",
+      "manufacturer": "Royal Enfield",
+      "model": "Classic 350",
+      "year": null,
+      "variant": null,
+      "assetStatus": "missing",
+      "accuracy": "unverified",
+      "exteriorModel": null,
+      "assemblies": [],
+      "notes": "Add a legally usable, correctly identified model before marking this asset ready."
+    },
+    {
+      "id": "illustrative-street-motorcycle",
+      "manufacturer": "Illustrative",
+      "model": "Street Motorcycle Prototype",
+      "assetStatus": "managed-elsewhere",
+      "accuracy": "illustrative",
+      "exteriorModel": null,
+      "assemblies": [],
+      "notes": "Keep the existing application's current model configuration; do not replace it with this placeholder."
+    }
+  ]
+}

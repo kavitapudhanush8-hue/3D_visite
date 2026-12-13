@@ -3,17 +3,34 @@ import { VehicleDefinition } from '../../types/vehicle';
 export const PROTOTYPE_CAR: VehicleDefinition = {
   id: 'proto-ev-coupe-v1',
   category: 'car',
+  subCategory: 'Electric car',
   make: 'Illustrative',
   model: 'Electric Coupe Concept',
   year: null,
   variant: 'Dual-Motor Skateboard Chassis',
+  fuelType: 'Electric',
+  country: 'Illustrative',
   displayName: 'PROTOTYPE / EV COUPE V1',
+  shortDescription:
+    'Interactive 12-assembly GT fastback EV concept featuring underfloor battery tray, dual drive units, wishbone suspension, and disc brakes.',
+  thumbnailUrl: null,
   accuracy: 'illustrative',
   accuracyNote:
     'Conceptual educational 4-wheel vehicle model built from procedural geometry. Dimensions, offsets, and material labels are illustrative — not OEM CAD data.',
   assetUrl: null,
   assetFormat: 'procedural',
+  modelAvailable: true,
   scaleLabel: 'ILLUSTRATIVE 1:1',
+  specs: {
+    basic: { vehicleType: 'GT Fastback EV Concept', country: 'Illustrative Reference' },
+    powertrain: {
+      engineType: 'Dual e-axle concept (illustrative)',
+      batteryCapacity: 'Unavailable (illustrative underfloor tray)',
+      motorType: 'Front & rear drive units (illustrative)',
+    },
+    fuelEnergy: { fuelType: 'Electric', batteryCapacity: 'Unavailable (illustrative)' },
+    transmission: { driveType: 'Dual-motor AWD (illustrative)' },
+  },
   sources: [
     {
       id: 'src-conceptual-car',

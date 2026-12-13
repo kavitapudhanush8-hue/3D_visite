@@ -24,6 +24,9 @@ class Settings(BaseSettings):
     auth_rate_limit_per_minute: int = 10
     max_image_upload_mb: int = 5
     max_model_asset_mb: int = 50
+    max_pdf_upload_mb: int = 20
+    admin_emails: str = ""
+    upload_storage_dir: str = "./storage/uploads"
 
     llm_provider: str = ""
     llm_api_key: str = ""
@@ -35,8 +38,20 @@ class Settings(BaseSettings):
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
 
     @property
+    def admin_email_list(self) -> set[str]:
+        return {e.strip().lower() for e in self.admin_emails.split(",") if e.strip()}
+
+    @property
     def max_image_upload_bytes(self) -> int:
         return self.max_image_upload_mb * 1024 * 1024
+
+    @property
+    def max_model_asset_bytes(self) -> int:
+        return self.max_model_asset_mb * 1024 * 1024
+
+    @property
+    def max_pdf_upload_bytes(self) -> int:
+        return self.max_pdf_upload_mb * 1024 * 1024
 
 
 @lru_cache

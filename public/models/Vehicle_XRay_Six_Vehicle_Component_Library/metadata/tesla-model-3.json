@@ -1,0 +1,599 @@
+{
+  "schemaVersion": "1.0.0",
+  "vehicle": {
+    "id": "tesla-model-3",
+    "manufacturer": "Tesla",
+    "model": "Model 3",
+    "year": 2024,
+    "variant": null,
+    "vehicleType": "electric-sedan",
+    "powertrainType": "variant-dependent-electric",
+    "assetStatus": "missing",
+    "accuracy": "unverified"
+  },
+  "coordinateSystem": {
+    "upAxis": "Y",
+    "forwardAxis": "-Z",
+    "units": "meters"
+  },
+  "assemblies": [
+    {
+      "id": "exterior",
+      "label": "Exterior & body",
+      "modelPath": "/models/tesla-model-3/exterior.glb",
+      "description": "Body, closures, glazing and trim",
+      "status": "missing",
+      "required": true
+    },
+    {
+      "id": "battery",
+      "label": "Battery pack & thermal system",
+      "modelPath": "/models/tesla-model-3/battery.glb",
+      "description": "High-voltage battery and thermal management",
+      "status": "missing",
+      "required": false
+    },
+    {
+      "id": "drive-units",
+      "label": "Electric drive units",
+      "modelPath": "/models/tesla-model-3/drive-units.glb",
+      "description": "Variant-dependent electric drive unit assemblies",
+      "status": "missing",
+      "required": false
+    },
+    {
+      "id": "chassis",
+      "label": "Chassis, steering & suspension",
+      "modelPath": "/models/tesla-model-3/chassis.glb",
+      "description": "Structure, steering and suspension",
+      "status": "missing",
+      "required": false
+    },
+    {
+      "id": "wheels-brakes",
+      "label": "Wheels & brakes",
+      "modelPath": "/models/tesla-model-3/wheels-brakes.glb",
+      "description": "Wheels, tyres and brakes",
+      "status": "missing",
+      "required": false
+    },
+    {
+      "id": "interior",
+      "label": "Interior & controls",
+      "modelPath": "/models/tesla-model-3/interior.glb",
+      "description": "Seats, dashboard and controls",
+      "status": "missing",
+      "required": false
+    },
+    {
+      "id": "electrical",
+      "label": "Electrical systems",
+      "modelPath": "/models/tesla-model-3/electrical.glb",
+      "description": "Low-voltage and high-voltage electrical components",
+      "status": "missing",
+      "required": false
+    }
+  ],
+  "components": [
+    {
+      "id": "body_shell",
+      "name": "Body shell",
+      "assemblyId": "exterior",
+      "category": "Body",
+      "description": "Main body structure and passenger enclosure.",
+      "meshNames": [
+        "Body_Shell"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "hood",
+      "name": "Front hood",
+      "assemblyId": "exterior",
+      "category": "Body",
+      "description": "Covers the front storage or service compartment.",
+      "meshNames": [
+        "Hood"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "doors",
+      "name": "Doors",
+      "assemblyId": "exterior",
+      "category": "Body",
+      "description": "Provide passenger access and side closure.",
+      "meshNames": [
+        "Doors"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "glass_roof",
+      "name": "Roof glazing",
+      "assemblyId": "exterior",
+      "category": "Body",
+      "description": "Glazed roof panel where fitted.",
+      "meshNames": [
+        "Glass_Roof"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "battery_pack",
+      "name": "High-voltage battery pack",
+      "assemblyId": "battery",
+      "category": "High-voltage system",
+      "description": "Stores electrical energy for vehicle propulsion.",
+      "meshNames": [
+        "Battery_Pack"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "battery_modules",
+      "name": "Battery modules",
+      "assemblyId": "battery",
+      "category": "High-voltage system",
+      "description": "Subassemblies within the battery pack where represented.",
+      "meshNames": [
+        "Battery_Modules"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "cooling_plates",
+      "name": "Battery cooling plates",
+      "assemblyId": "battery",
+      "category": "Thermal management",
+      "description": "Transfer heat to or from the battery thermal system.",
+      "meshNames": [
+        "Cooling_Plates"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "front_drive_unit",
+      "name": "Front drive unit",
+      "assemblyId": "drive-units",
+      "category": "Electric drive",
+      "description": "Front electric propulsion assembly on applicable variants.",
+      "meshNames": [
+        "Front_Drive_Unit"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "rear_drive_unit",
+      "name": "Rear drive unit",
+      "assemblyId": "drive-units",
+      "category": "Electric drive",
+      "description": "Rear electric propulsion assembly.",
+      "meshNames": [
+        "Rear_Drive_Unit"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "inverter",
+      "name": "Inverter",
+      "assemblyId": "drive-units",
+      "category": "Power electronics",
+      "description": "Converts electrical power for motor operation.",
+      "meshNames": [
+        "Inverter"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "reduction_gear",
+      "name": "Reduction gearbox",
+      "assemblyId": "drive-units",
+      "category": "Drivetrain",
+      "description": "Reduces motor speed and transfers torque to the wheels.",
+      "meshNames": [
+        "Reduction_Gear"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "charging_port",
+      "name": "Charging port",
+      "assemblyId": "electrical",
+      "category": "Charging",
+      "description": "Connects the vehicle to external charging equipment.",
+      "meshNames": [
+        "Charging_Port"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "low_voltage_battery",
+      "name": "Low-voltage battery",
+      "assemblyId": "electrical",
+      "category": "Electrical",
+      "description": "Supplies low-voltage vehicle systems.",
+      "meshNames": [
+        "Low_Voltage_Battery"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "front_suspension",
+      "name": "Front suspension",
+      "assemblyId": "chassis",
+      "category": "Suspension",
+      "description": "Supports and controls front wheel movement.",
+      "meshNames": [
+        "Front_Suspension"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "rear_suspension",
+      "name": "Rear suspension",
+      "assemblyId": "chassis",
+      "category": "Suspension",
+      "description": "Supports and controls rear wheel movement.",
+      "meshNames": [
+        "Rear_Suspension"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "steering_rack",
+      "name": "Steering rack",
+      "assemblyId": "chassis",
+      "category": "Steering",
+      "description": "Transfers steering input to the front wheels.",
+      "meshNames": [
+        "Steering_Rack"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "front_wheels",
+      "name": "Front wheels and tyres",
+      "assemblyId": "wheels-brakes",
+      "category": "Wheels",
+      "description": "Front road-contact assemblies.",
+      "meshNames": [
+        "Front_Wheels"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "rear_wheels",
+      "name": "Rear wheels and tyres",
+      "assemblyId": "wheels-brakes",
+      "category": "Wheels",
+      "description": "Rear road-contact assemblies.",
+      "meshNames": [
+        "Rear_Wheels"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "brakes",
+      "name": "Braking system",
+      "assemblyId": "wheels-brakes",
+      "category": "Braking",
+      "description": "Slows the vehicle through friction braking and regenerative control.",
+      "meshNames": [
+        "Braking_System"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "dashboard",
+      "name": "Dashboard",
+      "assemblyId": "interior",
+      "category": "Interior",
+      "description": "Houses vehicle display and cabin controls.",
+      "meshNames": [
+        "Dashboard"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "seats",
+      "name": "Seats",
+      "assemblyId": "interior",
+      "category": "Interior",
+      "description": "Provide seating for occupants.",
+      "meshNames": [
+        "Seats"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "central_computer",
+      "name": "Vehicle computer",
+      "assemblyId": "electrical",
+      "category": "Electronics",
+      "description": "Coordinates selected vehicle electronic functions.",
+      "meshNames": [
+        "Vehicle_Computer"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    }
+  ],
+  "sourceAndLicense": {
+    "sourceUrl": null,
+    "author": null,
+    "license": null,
+    "attributionRequired": null,
+    "commercialUseAllowed": null,
+    "verificationStatus": "not-yet-provided"
+  },
+  "notes": [
+    "This file is a component mapping template, not a supplied or verified CAD model.",
+    "Mesh names are expected names. Rename or map them to the actual names in your GLB.",
+    "Confirm exact model year, market, trim and powertrain before using vehicle-specific claims.",
+    "Only mark assetStatus ready after loading and inspecting the actual model."
+  ]
+}

@@ -170,7 +170,21 @@ test.describe('Vehicle X-Ray 3D Blueprint Full Browser E2E', () => {
     await page.getByRole('button', { name: 'Reset Model' }).click();
     await expect(page.getByText('ASSEMBLED VIEW')).toBeVisible();
 
-    // 5. Switch to EV Coupe Car model and back
+    // 5. Open Vehicle Library, verify dynamic backend catalog (10 vehicles), compare, & inspect unavailable model cleanly
+    await page.getByRole('button', { name: 'Open vehicle library' }).click();
+    const libDialog = page.getByRole('dialog', { name: /Vehicle Library & Explorer/i });
+    await expect(libDialog).toBeVisible();
+    await expect(libDialog).toContainText('Backend Database API · 10 vehicles');
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, '12-vehicle-library.png') });
+
+    await libDialog.getByLabel('Search vehicle library').fill('Yamaha');
+    await expect(libDialog).toContainText('Yamaha R15 V4');
+    await libDialog.getByRole('button', { name: /Inspect Record/i }).click();
+    await expect(page.getByText(/Yamaha R15 V4 — 3D Asset Unavailable/i)).toBeVisible();
+    await page.getByRole('button', { name: 'Load Interactive Motorcycle' }).click();
+    await expect(page.getByRole('heading', { name: /Motorcycle Blueprint/i })).toBeVisible();
+
+    // Switch to EV Coupe Car model and back
     await page.locator('#vehicle-select').selectOption('proto-ev-coupe-v1');
     await expect(page.getByRole('heading', { name: /Car Blueprint/i })).toBeVisible();
     await page.waitForTimeout(350);

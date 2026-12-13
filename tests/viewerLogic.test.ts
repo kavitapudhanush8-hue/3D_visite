@@ -118,6 +118,7 @@ describe('3D Procedural Vehicle & Visual Mode Integrity', () => {
 describe('GLTF Asset Validation & Scene Graph Inspection', () => {
   it('blocks untrusted remote URLs, path traversal, and non-glb extensions', () => {
     expect(validateModelAssetUrl('/models/bike.glb').valid).toBe(true);
+    expect(validateModelAssetUrl('/api/assets/files/yamaha-r15/abc.glb').valid).toBe(true);
     expect(validateModelAssetUrl('https://evil.example.com/bike.glb').valid).toBe(false);
     expect(validateModelAssetUrl('/models/../secret.glb').valid).toBe(false);
     expect(validateModelAssetUrl('/models/script.exe').valid).toBe(false);
@@ -136,10 +137,83 @@ describe('GLTF Asset Validation & Scene Graph Inspection', () => {
     expect(report.isSingleFusedMesh).toBe(true);
     expect(report.warnings.some((w) => w.includes('single fused mesh'))).toBe(true);
   });
+
+  it('binds real scene-graph nodes for multi-node GLB components and toggles visibility', () => {
+    const glbScene = new THREE.Group();
+    const engineNode = new THREE.Mesh(
+      new THREE.BoxGeometry(1, 1, 1),
+      new THREE.MeshStandardMaterial()
+    );
+    engineNode.name = 'engine';
+    const wheelL = new THREE.Mesh(
+      new THREE.BoxGeometry(1, 1, 1),
+      new THREE.MeshStandardMaterial()
+    );
+    wheelL.name = 'frontWheel';
+    const tankNode = new THREE.Mesh(
+      new THREE.BoxGeometry(1, 1, 1),
+      new THREE.MeshStandardMaterial()
+    );
+    tankNode.name = 'tank';
+    const tankBadge = new THREE.Mesh(
+      new THREE.BoxGeometry(0.2, 0.2, 0.2),
+      new THREE.MeshStandardMaterial()
+    );
+    tankBadge.name = 'tank';
+    glbScene.add(engineNode, wheelL, tankNode, tankBadge);
+
+    const { partGroups, report } = inspectLoadedSceneGraph(glbScene, PROTOTYPE_MOTORCYCLE);
+    expect(report.mappedPartIds).toContain('engine');
+    expect(report.mappedPartIds).toContain('tank');
+    expect(partGroups.engine).toBe(engineNode);
+    expect(partGroups.tank.userData.isMultiNodeWrapper).toBe(true);
+
+    const cache = new Map();
+    applyVisualStateToPartGroups(
+      partGroups,
+      PROTOTYPE_MOTORCYCLE,
+      {
+        visualMode: 'normal',
+        exploded: false,
+        explodeIntensity: 0,
+        isolated: true,
+        hiddenPartIds: [],
+        selectedPartId: 'engine',
+        assemblyMode: false,
+        assemblyStepIndex: 0,
+      },
+      cache
+    );
+
+    expect(engineNode.visible).toBe(true);
+    expect(tankNode.visible).toBe(false);
+    expect(tankBadge.visible).toBe(false);
+
+    // Restore visibility & test explicit hide
+    applyVisualStateToPartGroups(
+      partGroups,
+      PROTOTYPE_MOTORCYCLE,
+      {
+        visualMode: 'normal',
+        exploded: false,
+        explodeIntensity: 0,
+        isolated: false,
+        hiddenPartIds: ['tank'],
+        selectedPartId: 'engine',
+        assemblyMode: false,
+        assemblyStepIndex: 0,
+      },
+      cache
+    );
+
+    expect(engineNode.visible).toBe(true);
+    expect(tankNode.visible).toBe(false);
+    expect(tankBadge.visible).toBe(false);
+  });
 });
 
 describe('Zustand Viewer Store State & Mode Toggles', () => {
-  it('toggles modes, syncs assembly steps, and resets cleanly', () => {
+  it('toggles modes, syncs assembly steps, Milestone 4 workspace states, and resets cleanly', () => {
     const store = useViewerStore.getState();
     store.setVehicleId('proto-street-bike-v1');
 
@@ -154,6 +228,22 @@ describe('Zustand Viewer Store State & Mode Toggles', () => {
 
     store.toggleExploded();
     expect(useViewerStore.getState().exploded).toBe(true);
+    expect(useViewerStore.getState().explodeIntensity).toBe(100);
+
+    store.setExplodeIntensity(45);
+    expect(useViewerStore.getState().explodeIntensity).toBe(45);
+    expect(useViewerStore.getState().exploded).toBe(true);
+
+    store.toggleIsolate();
+    expect(useViewerStore.getState().isolated).toBe(true);
+
+    store.togglePartVisibility('tank');
+    expect(useViewerStore.getState().hiddenPartIds).toContain('tank');
+    store.showAllParts();
+    expect(useViewerStore.getState().hiddenPartIds).toHaveLength(0);
+
+    store.setCameraPreset('side');
+    expect(useViewerStore.getState().cameraPreset).toBe('side');
 
     store.toggleAssemblyMode();
     expect(useViewerStore.getState().assemblyMode).toBe(true);
@@ -165,6 +255,8 @@ describe('Zustand Viewer Store State & Mode Toggles', () => {
     store.resetModel();
     expect(useViewerStore.getState().visualMode).toBe('normal');
     expect(useViewerStore.getState().exploded).toBe(false);
+    expect(useViewerStore.getState().explodeIntensity).toBe(0);
+    expect(useViewerStore.getState().isolated).toBe(false);
     expect(useViewerStore.getState().assemblyMode).toBe(false);
   });
 });

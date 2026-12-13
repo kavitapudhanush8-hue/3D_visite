@@ -7,8 +7,13 @@ export const VEHICLE_CATALOG: VehicleDefinition[] = [
   PROTOTYPE_CAR,
 ];
 
-export function getVehicleById(vehicleId: string): VehicleDefinition {
+export function getVehicleById(
+  vehicleId: string,
+  catalog: VehicleDefinition[] = VEHICLE_CATALOG
+): VehicleDefinition {
   return (
-    VEHICLE_CATALOG.find((v) => v.id === vehicleId) ?? PROTOTYPE_MOTORCYCLE
+    catalog.find((v) => v.id === vehicleId) ??
+    VEHICLE_CATALOG.find((v) => v.id === vehicleId) ??
+    PROTOTYPE_MOTORCYCLE
   );
 }

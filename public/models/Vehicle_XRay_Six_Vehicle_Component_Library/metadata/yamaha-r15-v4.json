@@ -1,0 +1,729 @@
+{
+  "schemaVersion": "1.0.0",
+  "vehicle": {
+    "id": "yamaha-r15-v4",
+    "manufacturer": "Yamaha",
+    "model": "R15 V4",
+    "year": 2024,
+    "variant": null,
+    "vehicleType": "motorcycle",
+    "powertrainType": "petrol",
+    "assetStatus": "missing",
+    "accuracy": "unverified"
+  },
+  "coordinateSystem": {
+    "upAxis": "Y",
+    "forwardAxis": "-Z",
+    "units": "meters"
+  },
+  "assemblies": [
+    {
+      "id": "exterior",
+      "label": "Exterior & fairing",
+      "modelPath": "/models/yamaha-r15-v4/exterior.glb",
+      "description": "Fairings, tank, seat and lighting",
+      "status": "missing",
+      "required": true
+    },
+    {
+      "id": "powertrain",
+      "label": "Engine & drivetrain",
+      "modelPath": "/models/yamaha-r15-v4/powertrain.glb",
+      "description": "Engine, gearbox, clutch and final drive",
+      "status": "missing",
+      "required": false
+    },
+    {
+      "id": "chassis",
+      "label": "Chassis & suspension",
+      "modelPath": "/models/yamaha-r15-v4/chassis.glb",
+      "description": "Frame, swingarm and suspension",
+      "status": "missing",
+      "required": false
+    },
+    {
+      "id": "wheels-brakes",
+      "label": "Wheels & brakes",
+      "modelPath": "/models/yamaha-r15-v4/wheels-brakes.glb",
+      "description": "Wheels and brakes",
+      "status": "missing",
+      "required": false
+    },
+    {
+      "id": "controls-electrical",
+      "label": "Controls & electrical",
+      "modelPath": "/models/yamaha-r15-v4/controls-electrical.glb",
+      "description": "Handlebar, instruments and lighting",
+      "status": "missing",
+      "required": false
+    },
+    {
+      "id": "internal-engine",
+      "label": "Internal engine detail",
+      "modelPath": "/models/yamaha-r15-v4/internal-engine.glb",
+      "description": "Optional detailed engine internals",
+      "status": "missing",
+      "required": false
+    }
+  ],
+  "components": [
+    {
+      "id": "front_fairing",
+      "name": "Front fairing",
+      "assemblyId": "exterior",
+      "category": "Bodywork",
+      "description": "Aerodynamic exterior bodywork at the front.",
+      "meshNames": [
+        "Front_Fairing"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "side_fairings",
+      "name": "Side fairings",
+      "assemblyId": "exterior",
+      "category": "Bodywork",
+      "description": "Side body panels covering parts of the motorcycle.",
+      "meshNames": [
+        "Side_Fairings"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "fuel_tank",
+      "name": "Fuel tank",
+      "assemblyId": "exterior",
+      "category": "Bodywork",
+      "description": "Stores fuel for the engine.",
+      "meshNames": [
+        "Fuel_Tank"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "seat",
+      "name": "Seat",
+      "assemblyId": "exterior",
+      "category": "Bodywork",
+      "description": "Supports the rider and passenger where fitted.",
+      "meshNames": [
+        "Seat"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "headlamp",
+      "name": "Headlamp",
+      "assemblyId": "controls-electrical",
+      "category": "Electrical",
+      "description": "Provides forward illumination.",
+      "meshNames": [
+        "Headlamp"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "engine_block",
+      "name": "Engine assembly",
+      "assemblyId": "powertrain",
+      "category": "Powertrain",
+      "description": "Houses the engine's major mechanisms.",
+      "meshNames": [
+        "Engine_Block"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "cylinder_head",
+      "name": "Cylinder head",
+      "assemblyId": "powertrain",
+      "category": "Powertrain",
+      "description": "Houses combustion chamber and valve-train components.",
+      "meshNames": [
+        "Cylinder_Head"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "crankcase",
+      "name": "Crankcase",
+      "assemblyId": "powertrain",
+      "category": "Powertrain",
+      "description": "Encloses and supports lower-engine components.",
+      "meshNames": [
+        "Crankcase"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "radiator",
+      "name": "Radiator",
+      "assemblyId": "powertrain",
+      "category": "Cooling",
+      "description": "Transfers heat from engine coolant to ambient air.",
+      "meshNames": [
+        "Radiator"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "throttle_body",
+      "name": "Throttle body",
+      "assemblyId": "powertrain",
+      "category": "Air system",
+      "description": "Controls intake air entering the engine.",
+      "meshNames": [
+        "Throttle_Body"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "gearbox",
+      "name": "Gearbox",
+      "assemblyId": "powertrain",
+      "category": "Transmission",
+      "description": "Provides selectable transmission ratios.",
+      "meshNames": [
+        "Gearbox"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "clutch",
+      "name": "Clutch assembly",
+      "assemblyId": "powertrain",
+      "category": "Transmission",
+      "description": "Connects and disconnects engine power from gearbox.",
+      "meshNames": [
+        "Clutch"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "chain_drive",
+      "name": "Chain final drive",
+      "assemblyId": "powertrain",
+      "category": "Final drive",
+      "description": "Transfers drive to the rear wheel.",
+      "meshNames": [
+        "Chain_Drive"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "main_frame",
+      "name": "Main frame",
+      "assemblyId": "chassis",
+      "category": "Chassis",
+      "description": "Primary structural support for vehicle assemblies.",
+      "meshNames": [
+        "Main_Frame"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "swingarm",
+      "name": "Swingarm",
+      "assemblyId": "chassis",
+      "category": "Chassis",
+      "description": "Supports the rear wheel and pivots on the frame.",
+      "meshNames": [
+        "Swingarm"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "front_fork",
+      "name": "Front fork",
+      "assemblyId": "chassis",
+      "category": "Suspension",
+      "description": "Guides and suspends the front wheel.",
+      "meshNames": [
+        "Front_Fork"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "rear_shock",
+      "name": "Rear shock",
+      "assemblyId": "chassis",
+      "category": "Suspension",
+      "description": "Damps rear suspension movement.",
+      "meshNames": [
+        "Rear_Shock"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "front_wheel",
+      "name": "Front wheel",
+      "assemblyId": "wheels-brakes",
+      "category": "Wheels",
+      "description": "Front road-contact assembly.",
+      "meshNames": [
+        "Front_Wheel"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "rear_wheel",
+      "name": "Rear wheel",
+      "assemblyId": "wheels-brakes",
+      "category": "Wheels",
+      "description": "Rear road-contact assembly.",
+      "meshNames": [
+        "Rear_Wheel"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "front_brake",
+      "name": "Front disc brake",
+      "assemblyId": "wheels-brakes",
+      "category": "Braking",
+      "description": "Provides front-wheel braking force.",
+      "meshNames": [
+        "Front_Brake"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "rear_brake",
+      "name": "Rear disc brake",
+      "assemblyId": "wheels-brakes",
+      "category": "Braking",
+      "description": "Provides rear-wheel braking force.",
+      "meshNames": [
+        "Rear_Brake"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "handlebar",
+      "name": "Handlebar",
+      "assemblyId": "controls-electrical",
+      "category": "Controls",
+      "description": "Provides steering input and control mounting.",
+      "meshNames": [
+        "Handlebar"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "instrument_cluster",
+      "name": "Instrument cluster",
+      "assemblyId": "controls-electrical",
+      "category": "Electrical",
+      "description": "Displays vehicle and riding information.",
+      "meshNames": [
+        "Instrument_Cluster"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "piston",
+      "name": "Piston",
+      "assemblyId": "internal-engine",
+      "category": "Engine internals",
+      "description": "Transfers combustion force to the connecting rod.",
+      "meshNames": [
+        "Piston"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "connecting_rod",
+      "name": "Connecting rod",
+      "assemblyId": "internal-engine",
+      "category": "Engine internals",
+      "description": "Connects piston to crankshaft.",
+      "meshNames": [
+        "Connecting_Rod"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "crankshaft",
+      "name": "Crankshaft",
+      "assemblyId": "internal-engine",
+      "category": "Engine internals",
+      "description": "Converts reciprocating motion into rotation.",
+      "meshNames": [
+        "Crankshaft"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "camshaft",
+      "name": "Camshaft",
+      "assemblyId": "internal-engine",
+      "category": "Engine internals",
+      "description": "Operates intake and exhaust valves.",
+      "meshNames": [
+        "Camshaft"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "valves",
+      "name": "Valves",
+      "assemblyId": "internal-engine",
+      "category": "Engine internals",
+      "description": "Control gas exchange in the cylinder head.",
+      "meshNames": [
+        "Valves"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    }
+  ],
+  "sourceAndLicense": {
+    "sourceUrl": null,
+    "author": null,
+    "license": null,
+    "attributionRequired": null,
+    "commercialUseAllowed": null,
+    "verificationStatus": "not-yet-provided"
+  },
+  "notes": [
+    "This file is a component mapping template, not a supplied or verified CAD model.",
+    "Mesh names are expected names. Rename or map them to the actual names in your GLB.",
+    "Confirm exact model year, market, trim and powertrain before using vehicle-specific claims.",
+    "Only mark assetStatus ready after loading and inspecting the actual model."
+  ]
+}

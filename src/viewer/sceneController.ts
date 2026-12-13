@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import {
+  CameraPreset,
   ComponentPart,
   ModelLoadReport,
   VehicleDefinition,
@@ -14,6 +15,9 @@ import { applyGestureCommandToScene } from '../gestures/VehicleGestureController
 export interface SceneVisualOptions {
   visualMode: VisualMode;
   exploded: boolean;
+  explodeIntensity?: number;
+  isolated?: boolean;
+  hiddenPartIds?: string[];
   selectedPartId: string | null;
   assemblyMode: boolean;
   assemblyStepIndex: number;
@@ -117,8 +121,29 @@ function getOrCreateBundle(
   return bundle;
 }
 
+function getTargetNodes(entry: THREE.Object3D): THREE.Object3D[] {
+  if (
+    entry.userData?.isMultiNodeWrapper &&
+    Array.isArray(entry.userData.childNodes)
+  ) {
+    return entry.userData.childNodes as THREE.Object3D[];
+  }
+  return [entry];
+}
+
+function isObjectVisibleInHierarchy(obj: THREE.Object3D | null): boolean {
+  let cursor: THREE.Object3D | null = obj;
+  while (cursor) {
+    if (!cursor.visible) {
+      return false;
+    }
+    cursor = cursor.parent;
+  }
+  return true;
+}
+
 export function applyVisualStateToPartGroups(
-  partGroups: Record<string, THREE.Group>,
+  partGroups: Record<string, THREE.Object3D>,
   vehicle: VehicleDefinition,
   options: SceneVisualOptions,
   materialCache: Map<THREE.Material, DerivedMaterialBundle>
@@ -126,6 +151,7 @@ export function applyVisualStateToPartGroups(
   const partMap = new Map<string, ComponentPart>(
     vehicle.parts.map((p) => [p.id, p])
   );
+  const hiddenSet = new Set(options.hiddenPartIds ?? []);
 
   const installedInAssembly = new Set<string>();
   if (options.assemblyMode) {
@@ -140,32 +166,43 @@ export function applyVisualStateToPartGroups(
     const part = partMap.get(partId);
     const isBody = part?.kind === 'body';
     const isSelected = partId === options.selectedPartId;
+    const isVisible =
+      !hiddenSet.has(partId) &&
+      (!options.isolated || !options.selectedPartId || isSelected);
     const isAssemblyGhost =
       options.assemblyMode && !installedInAssembly.has(partId);
 
-    group.traverse((node) => {
-      if (!(node as THREE.Mesh).isMesh) {
-        return;
-      }
-      const mesh = node as THREE.Mesh;
-      const bundle = getOrCreateBundle(mesh, materialCache);
+    getTargetNodes(group).forEach((targetNode) => {
+      targetNode.traverse((node) => {
+        if (!(node as THREE.Mesh).isMesh) {
+          return;
+        }
+        const ownerPartId = resolvePartIdFromObject(node);
+        if (ownerPartId && ownerPartId !== partId) {
+          return;
+        }
 
-      if (isAssemblyGhost) {
-        mesh.material = bundle.assemblyGhost;
-        return;
-      }
+        const mesh = node as THREE.Mesh;
+        mesh.visible = isVisible;
+        const bundle = getOrCreateBundle(mesh, materialCache);
 
-      if (options.visualMode === 'blueprint') {
-        mesh.material = isSelected ? bundle.blueprintSelected : bundle.blueprint;
-        return;
-      }
+        if (isAssemblyGhost) {
+          mesh.material = bundle.assemblyGhost;
+          return;
+        }
 
-      if (options.visualMode === 'xray' && isBody) {
-        mesh.material = isSelected ? bundle.xrayBodySelected : bundle.xrayBody;
-        return;
-      }
+        if (options.visualMode === 'blueprint') {
+          mesh.material = isSelected ? bundle.blueprintSelected : bundle.blueprint;
+          return;
+        }
 
-      mesh.material = isSelected ? bundle.normalSelected : bundle.base;
+        if (options.visualMode === 'xray' && isBody) {
+          mesh.material = isSelected ? bundle.xrayBodySelected : bundle.xrayBody;
+          return;
+        }
+
+        mesh.material = isSelected ? bundle.normalSelected : bundle.base;
+      });
     });
   });
 }
@@ -183,7 +220,7 @@ export class SceneController {
 
   private activeVehicle: VehicleDefinition;
   private activeRoot: THREE.Group | null = null;
-  private partGroups: Record<string, THREE.Group> = {};
+  private partGroups: Record<string, THREE.Object3D> = {};
   private materialCache = new Map<THREE.Material, DerivedMaterialBundle>();
 
   private explodeProgress = 0;
@@ -192,6 +229,9 @@ export class SceneController {
   private visualOptions: SceneVisualOptions = {
     visualMode: 'normal',
     exploded: false,
+    explodeIntensity: 0,
+    isolated: false,
+    hiddenPartIds: [],
     selectedPartId: 'engine',
     assemblyMode: false,
     assemblyStepIndex: 0,
@@ -270,6 +310,20 @@ export class SceneController {
     this.disposeActiveVehicle();
     this.activeVehicle = vehicle;
 
+    if (!vehicle.modelAvailable || vehicle.assetFormat === 'unavailable') {
+      return {
+        vehicleId: vehicle.id,
+        format: 'glb',
+        totalMeshes: 0,
+        mappedPartIds: [],
+        unmappedMeshNames: [],
+        isSingleFusedMesh: false,
+        warnings: [
+          'No verified 3D model asset is attached for this vehicle entry yet.',
+        ],
+      };
+    }
+
     const loaded =
       vehicle.assetFormat !== 'procedural' && vehicle.assetUrl
         ? await loadGltfVehicleModel(vehicle, onProgress)
@@ -288,7 +342,13 @@ export class SceneController {
 
   public applyVisualOptions(options: SceneVisualOptions): void {
     this.visualOptions = options;
-    this.targetExplodeProgress = options.exploded ? 1 : 0;
+    const rawIntensity =
+      typeof options.explodeIntensity === 'number'
+        ? options.explodeIntensity
+        : options.exploded
+          ? 100
+          : 0;
+    this.targetExplodeProgress = Math.max(0, Math.min(1, rawIntensity / 100));
     if (this.reducedMotion) {
       this.explodeProgress = this.targetExplodeProgress;
       this.applyExplodeTransforms();
@@ -299,6 +359,94 @@ export class SceneController {
       options,
       this.materialCache
     );
+  }
+
+  public setCameraPreset(preset: CameraPreset): void {
+    const prevDamping = this.controls.enableDamping;
+    this.controls.enableDamping = false;
+    this.controls.update();
+
+    const isCar = this.activeVehicle.category === 'car';
+    const center = new THREE.Vector3(0, isCar ? 0.85 : 1.15, 0);
+    let radius = isCar ? 3.2 : 2.9;
+
+    if (this.activeRoot) {
+      const box = new THREE.Box3().setFromObject(this.activeRoot);
+      if (!box.isEmpty()) {
+        box.getCenter(center);
+        const sphere = new THREE.Sphere();
+        box.getBoundingSphere(sphere);
+        radius = Math.max(sphere.radius, 1.8);
+      }
+    }
+
+    if (preset === 'front') {
+      this.camera.position.set(0, center.y + 0.35, radius * 2.35);
+    } else if (preset === 'side') {
+      this.camera.position.set(radius * 2.35, center.y + 0.25, 0.01);
+    } else if (preset === 'top') {
+      this.camera.position.set(0.01, center.y + radius * 2.55, 0.35);
+    } else {
+      this.camera.position.set(isCar ? 5.6 : 4.8, isCar ? 3.2 : 3.1, isCar ? 7.2 : 6.8);
+    }
+
+    this.controls.target.copy(center);
+    this.controls.update();
+    this.controls.enableDamping = prevDamping;
+
+    if (this.onCameraHud) {
+      this.onCameraHud([
+        Number(this.camera.position.x.toFixed(1)),
+        Number(this.camera.position.y.toFixed(1)),
+        Number(this.camera.position.z.toFixed(1)),
+      ]);
+    }
+  }
+
+  public focusOnSelectedPart(partId: string | null): void {
+    if (!partId || !this.partGroups[partId]) {
+      this.resetCamera();
+      return;
+    }
+
+    const box = new THREE.Box3();
+    getTargetNodes(this.partGroups[partId]).forEach((node) => {
+      box.expandByObject(node);
+    });
+    if (box.isEmpty()) {
+      this.resetCamera();
+      return;
+    }
+
+    const center = new THREE.Vector3();
+    const size = new THREE.Vector3();
+    box.getCenter(center);
+    box.getSize(size);
+
+    const prevDamping = this.controls.enableDamping;
+    this.controls.enableDamping = false;
+    this.controls.update();
+
+    const dir = new THREE.Vector3()
+      .subVectors(this.camera.position, this.controls.target)
+      .normalize();
+    if (dir.lengthSq() < 0.001) {
+      dir.set(0.65, 0.4, 0.7).normalize();
+    }
+
+    const distance = Math.max(size.length() * 1.9, this.controls.minDistance);
+    this.camera.position.copy(center).addScaledVector(dir, distance);
+    this.controls.target.copy(center);
+    this.controls.update();
+    this.controls.enableDamping = prevDamping;
+
+    if (this.onCameraHud) {
+      this.onCameraHud([
+        Number(this.camera.position.x.toFixed(1)),
+        Number(this.camera.position.y.toFixed(1)),
+        Number(this.camera.position.z.toFixed(1)),
+      ]);
+    }
   }
 
   public resetCamera(): void {
@@ -367,10 +515,10 @@ export class SceneController {
     this.pointer.x = normX * 2 - 1;
     this.pointer.y = -(normY * 2 - 1);
     this.raycaster.setFromCamera(this.pointer, this.camera);
-    const hits = this.raycaster.intersectObjects(
-      Object.values(this.partGroups),
-      true
-    );
+    const rayTargets = Object.values(this.partGroups).flatMap(getTargetNodes);
+    const hits = this.raycaster
+      .intersectObjects(rayTargets, true)
+      .filter((hit) => hit.object.visible && isObjectVisibleInHierarchy(hit.object));
     if (hits.length > 0) {
       const partId = resolvePartIdFromObject(hits[0].object);
       if (partId) {
@@ -383,12 +531,15 @@ export class SceneController {
     const partMap = new Map(this.activeVehicle.parts.map((p) => [p.id, p]));
     Object.entries(this.partGroups).forEach(([partId, group]) => {
       const part = partMap.get(partId);
-      const basePos =
-        (group.userData.basePosition as THREE.Vector3 | undefined) ??
-        new THREE.Vector3(0, 0, 0);
       const offset: [number, number, number] = part?.explodeOffset ?? [0, 0, 0];
-      const nextPos = computeTargetPosition(basePos, offset, this.explodeProgress);
-      group.position.copy(nextPos);
+      getTargetNodes(group).forEach((node) => {
+        if (!node.userData.basePosition) {
+          node.userData.basePosition = node.position.clone();
+        }
+        const basePos = node.userData.basePosition as THREE.Vector3;
+        const nextPos = computeTargetPosition(basePos, offset, this.explodeProgress);
+        node.position.copy(nextPos);
+      });
     });
   }
 
@@ -414,10 +565,10 @@ export class SceneController {
     this.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
     this.raycaster.setFromCamera(this.pointer, this.camera);
 
-    const hits = this.raycaster.intersectObjects(
-      Object.values(this.partGroups),
-      true
-    );
+    const rayTargets = Object.values(this.partGroups).flatMap(getTargetNodes);
+    const hits = this.raycaster
+      .intersectObjects(rayTargets, true)
+      .filter((hit) => hit.object.visible && isObjectVisibleInHierarchy(hit.object));
     if (hits.length > 0) {
       const partId = resolvePartIdFromObject(hits[0].object);
       if (partId) {

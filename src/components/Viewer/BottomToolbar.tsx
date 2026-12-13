@@ -1,7 +1,9 @@
 import React from 'react';
 import {
   Box,
+  Camera,
   Eye,
+  Focus,
   Layers,
   Maximize2,
   Minimize2,
@@ -11,7 +13,15 @@ import {
   Scan,
   Wrench,
 } from 'lucide-react';
+import { CameraPreset } from '../../types/vehicle';
 import { useViewerStore } from '../../store/useViewerStore';
+
+const CAMERA_PRESETS: Array<{ id: CameraPreset; label: string }> = [
+  { id: 'iso', label: 'Iso' },
+  { id: 'front', label: 'Front' },
+  { id: 'side', label: 'Side' },
+  { id: 'top', label: 'Top' },
+];
 
 interface BottomToolbarProps {
   onToggleFullscreen: () => void;
@@ -22,6 +32,10 @@ export const BottomToolbar: React.FC<BottomToolbarProps> = ({
 }) => {
   const visualMode = useViewerStore((s) => s.visualMode);
   const exploded = useViewerStore((s) => s.exploded);
+  const explodeIntensity = useViewerStore((s) => s.explodeIntensity);
+  const isolated = useViewerStore((s) => s.isolated);
+  const selectedPartId = useViewerStore((s) => s.selectedPartId);
+  const cameraPreset = useViewerStore((s) => s.cameraPreset);
   const assemblyMode = useViewerStore((s) => s.assemblyMode);
   const isFullscreen = useViewerStore((s) => s.isFullscreen);
 
@@ -29,6 +43,9 @@ export const BottomToolbar: React.FC<BottomToolbarProps> = ({
   const toggleXRay = useViewerStore((s) => s.toggleXRay);
   const toggleBlueprint = useViewerStore((s) => s.toggleBlueprint);
   const toggleExploded = useViewerStore((s) => s.toggleExploded);
+  const setExplodeIntensity = useViewerStore((s) => s.setExplodeIntensity);
+  const toggleIsolate = useViewerStore((s) => s.toggleIsolate);
+  const setCameraPreset = useViewerStore((s) => s.setCameraPreset);
   const toggleAssemblyMode = useViewerStore((s) => s.toggleAssemblyMode);
   const resetCamera = useViewerStore((s) => s.resetCamera);
   const resetModel = useViewerStore((s) => s.resetModel);
@@ -82,6 +99,18 @@ export const BottomToolbar: React.FC<BottomToolbarProps> = ({
 
         <button
           type="button"
+          className={`tool-btn ${isolated ? 'active' : ''}`}
+          aria-pressed={isolated}
+          disabled={!selectedPartId && !isolated}
+          onClick={toggleIsolate}
+          title="Isolate and focus selected component"
+        >
+          <Focus size={14} />
+          <span>Isolate</span>
+        </button>
+
+        <button
+          type="button"
           className={`tool-btn ${assemblyMode ? 'active' : ''}`}
           aria-pressed={assemblyMode}
           onClick={toggleAssemblyMode}
@@ -89,6 +118,40 @@ export const BottomToolbar: React.FC<BottomToolbarProps> = ({
           <Wrench size={14} />
           <span>Assembly</span>
         </button>
+      </div>
+
+      <div className="toolbar-group explode-slider-wrap">
+        <label htmlFor="explode-intensity-slider" className="slider-label">
+          SPLIT
+        </label>
+        <input
+          id="explode-intensity-slider"
+          type="range"
+          min={0}
+          max={100}
+          step={5}
+          value={explodeIntensity}
+          aria-label="Explosion intensity"
+          onChange={(e) => setExplodeIntensity(Number(e.target.value))}
+        />
+        <span className="slider-pct">{explodeIntensity}%</span>
+      </div>
+
+      <div className="toolbar-group preset-group" aria-label="Camera presets">
+        <span className="preset-icon" aria-hidden="true">
+          <Camera size={13} />
+        </span>
+        {CAMERA_PRESETS.map((preset) => (
+          <button
+            key={preset.id}
+            type="button"
+            className={`tool-btn compact ${cameraPreset === preset.id ? 'active' : ''}`}
+            aria-pressed={cameraPreset === preset.id}
+            onClick={() => setCameraPreset(preset.id)}
+          >
+            <span>{preset.label}</span>
+          </button>
+        ))}
       </div>
 
       <div className="toolbar-group">
@@ -129,15 +192,17 @@ export const BottomToolbar: React.FC<BottomToolbarProps> = ({
           <Layers size={14} />
         </span>
         <span>
-          {assemblyMode
-            ? 'GUIDED ASSEMBLY'
-            : exploded
-              ? 'EXPLODED VIEW'
-              : visualMode === 'xray'
-                ? 'X-RAY INSPECTION'
-                : visualMode === 'blueprint'
-                  ? 'BLUEPRINT WIREFRAME'
-                  : 'ASSEMBLED VIEW'}
+          {isolated
+            ? 'COMPONENT ISOLATION'
+            : assemblyMode
+              ? 'GUIDED ASSEMBLY'
+              : exploded
+                ? 'EXPLODED VIEW'
+                : visualMode === 'xray'
+                  ? 'X-RAY INSPECTION'
+                  : visualMode === 'blueprint'
+                    ? 'BLUEPRINT WIREFRAME'
+                    : 'ASSEMBLED VIEW'}
         </span>
       </div>
     </div>

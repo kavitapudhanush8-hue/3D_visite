@@ -1,0 +1,267 @@
+{
+  "schemaVersion": "1.0.0",
+  "assetRoot": "/models",
+  "vehicles": [
+    {
+      "id": "classic-350",
+      "manufacturer": "Royal Enfield",
+      "model": "Classic 350",
+      "year": 2024,
+      "assetStatus": "missing",
+      "accuracy": "unverified",
+      "metadataPath": "/metadata/classic-350.json",
+      "assemblies": [
+        {
+          "id": "exterior",
+          "modelPath": "/models/classic-350/exterior/exterior.glb",
+          "status": "missing"
+        },
+        {
+          "id": "powertrain",
+          "modelPath": "/models/classic-350/powertrain/powertrain.glb",
+          "status": "missing"
+        },
+        {
+          "id": "chassis",
+          "modelPath": "/models/classic-350/chassis/chassis.glb",
+          "status": "missing"
+        },
+        {
+          "id": "wheels-brakes",
+          "modelPath": "/models/classic-350/wheels-brakes/wheels-brakes.glb",
+          "status": "missing"
+        },
+        {
+          "id": "controls-electrical",
+          "modelPath": "/models/classic-350/controls-electrical/controls-electrical.glb",
+          "status": "missing"
+        },
+        {
+          "id": "internal-engine",
+          "modelPath": "/models/classic-350/internal-engine/internal-engine.glb",
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "id": "hyundai-creta",
+      "manufacturer": "Hyundai",
+      "model": "Creta",
+      "year": 2024,
+      "assetStatus": "missing",
+      "accuracy": "unverified",
+      "metadataPath": "/metadata/hyundai-creta.json",
+      "assemblies": [
+        {
+          "id": "exterior",
+          "modelPath": "/models/hyundai-creta/exterior/exterior.glb",
+          "status": "missing"
+        },
+        {
+          "id": "powertrain",
+          "modelPath": "/models/hyundai-creta/powertrain/powertrain.glb",
+          "status": "missing"
+        },
+        {
+          "id": "chassis",
+          "modelPath": "/models/hyundai-creta/chassis/chassis.glb",
+          "status": "missing"
+        },
+        {
+          "id": "wheels-brakes",
+          "modelPath": "/models/hyundai-creta/wheels-brakes/wheels-brakes.glb",
+          "status": "missing"
+        },
+        {
+          "id": "interior",
+          "modelPath": "/models/hyundai-creta/interior/interior.glb",
+          "status": "missing"
+        },
+        {
+          "id": "electrical",
+          "modelPath": "/models/hyundai-creta/electrical/electrical.glb",
+          "status": "missing"
+        },
+        {
+          "id": "engine-internals",
+          "modelPath": "/models/hyundai-creta/engine-internals/engine-internals.glb",
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "id": "suzuki-gsx-s1000",
+      "manufacturer": "Suzuki",
+      "model": "GSX-S1000",
+      "year": 2024,
+      "assetStatus": "missing",
+      "accuracy": "unverified",
+      "metadataPath": "/metadata/suzuki-gsx-s1000.json",
+      "assemblies": [
+        {
+          "id": "exterior",
+          "modelPath": "/models/suzuki-gsx-s1000/exterior/exterior.glb",
+          "status": "missing"
+        },
+        {
+          "id": "powertrain",
+          "modelPath": "/models/suzuki-gsx-s1000/powertrain/powertrain.glb",
+          "status": "missing"
+        },
+        {
+          "id": "chassis",
+          "modelPath": "/models/suzuki-gsx-s1000/chassis/chassis.glb",
+          "status": "missing"
+        },
+        {
+          "id": "wheels-brakes",
+          "modelPath": "/models/suzuki-gsx-s1000/wheels-brakes/wheels-brakes.glb",
+          "status": "missing"
+        },
+        {
+          "id": "controls-electrical",
+          "modelPath": "/models/suzuki-gsx-s1000/controls-electrical/controls-electrical.glb",
+          "status": "missing"
+        },
+        {
+          "id": "internal-engine",
+          "modelPath": "/models/suzuki-gsx-s1000/internal-engine/internal-engine.glb",
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "id": "tesla-model-3",
+      "manufacturer": "Tesla",
+      "model": "Model 3",
+      "year": 2024,
+      "assetStatus": "missing",
+      "accuracy": "unverified",
+      "metadataPath": "/metadata/tesla-model-3.json",
+      "assemblies": [
+        {
+          "id": "exterior",
+          "modelPath": "/models/tesla-model-3/exterior/exterior.glb",
+          "status": "missing"
+        },
+        {
+          "id": "battery",
+          "modelPath": "/models/tesla-model-3/battery/battery.glb",
+          "status": "missing"
+        },
+        {
+          "id": "drive-units",
+          "modelPath": "/models/tesla-model-3/drive-units/drive-units.glb",
+          "status": "missing"
+        },
+        {
+          "id": "chassis",
+          "modelPath": "/models/tesla-model-3/chassis/chassis.glb",
+          "status": "missing"
+        },
+        {
+          "id": "wheels-brakes",
+          "modelPath": "/models/tesla-model-3/wheels-brakes/wheels-brakes.glb",
+          "status": "missing"
+        },
+        {
+          "id": "interior",
+          "modelPath": "/models/tesla-model-3/interior/interior.glb",
+          "status": "missing"
+        },
+        {
+          "id": "electrical",
+          "modelPath": "/models/tesla-model-3/electrical/electrical.glb",
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "id": "tata-nexon",
+      "manufacturer": "Tata",
+      "model": "Nexon",
+      "year": 2024,
+      "assetStatus": "missing",
+      "accuracy": "unverified",
+      "metadataPath": "/metadata/tata-nexon.json",
+      "assemblies": [
+        {
+          "id": "exterior",
+          "modelPath": "/models/tata-nexon/exterior/exterior.glb",
+          "status": "missing"
+        },
+        {
+          "id": "powertrain",
+          "modelPath": "/models/tata-nexon/powertrain/powertrain.glb",
+          "status": "missing"
+        },
+        {
+          "id": "chassis",
+          "modelPath": "/models/tata-nexon/chassis/chassis.glb",
+          "status": "missing"
+        },
+        {
+          "id": "wheels-brakes",
+          "modelPath": "/models/tata-nexon/wheels-brakes/wheels-brakes.glb",
+          "status": "missing"
+        },
+        {
+          "id": "interior",
+          "modelPath": "/models/tata-nexon/interior/interior.glb",
+          "status": "missing"
+        },
+        {
+          "id": "electrical-cooling",
+          "modelPath": "/models/tata-nexon/electrical-cooling/electrical-cooling.glb",
+          "status": "missing"
+        },
+        {
+          "id": "engine-internals",
+          "modelPath": "/models/tata-nexon/engine-internals/engine-internals.glb",
+          "status": "missing"
+        }
+      ]
+    },
+    {
+      "id": "yamaha-r15-v4",
+      "manufacturer": "Yamaha",
+      "model": "R15 V4",
+      "year": 2024,
+      "assetStatus": "missing",
+      "accuracy": "unverified",
+      "metadataPath": "/metadata/yamaha-r15-v4.json",
+      "assemblies": [
+        {
+          "id": "exterior",
+          "modelPath": "/models/yamaha-r15-v4/exterior/exterior.glb",
+          "status": "missing"
+        },
+        {
+          "id": "powertrain",
+          "modelPath": "/models/yamaha-r15-v4/powertrain/powertrain.glb",
+          "status": "missing"
+        },
+        {
+          "id": "chassis",
+          "modelPath": "/models/yamaha-r15-v4/chassis/chassis.glb",
+          "status": "missing"
+        },
+        {
+          "id": "wheels-brakes",
+          "modelPath": "/models/yamaha-r15-v4/wheels-brakes/wheels-brakes.glb",
+          "status": "missing"
+        },
+        {
+          "id": "controls-electrical",
+          "modelPath": "/models/yamaha-r15-v4/controls-electrical/controls-electrical.glb",
+          "status": "missing"
+        },
+        {
+          "id": "internal-engine",
+          "modelPath": "/models/yamaha-r15-v4/internal-engine/internal-engine.glb",
+          "status": "missing"
+        }
+      ]
+    }
+  ]
+}

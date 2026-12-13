@@ -3,17 +3,34 @@ import { VehicleDefinition } from '../../types/vehicle';
 export const PROTOTYPE_MOTORCYCLE: VehicleDefinition = {
   id: 'proto-street-bike-v1',
   category: 'motorcycle',
+  subCategory: 'Sports bike',
   make: 'Illustrative',
   model: 'Street Motorcycle Prototype',
   year: null,
-  variant: 'Single-Cylinder Conceptual',
+  variant: 'Sportbike Concept V1',
+  fuelType: 'Petrol',
+  country: 'Illustrative',
   displayName: 'PROTOTYPE / STREET BIKE V1',
+  shortDescription:
+    'Interactive 13-assembly conceptual sportbike with trellis frame, USD forks, swept exhaust, twin front brakes, and sculpted fairings.',
+  thumbnailUrl: null,
   accuracy: 'illustrative',
   accuracyNote:
     'Conceptual educational model built from procedural geometry. Dimensions, offsets, and material labels are illustrative — not OEM CAD data or repair instructions.',
   assetUrl: null,
   assetFormat: 'procedural',
+  modelAvailable: true,
   scaleLabel: 'ILLUSTRATIVE 1:1',
+  specs: {
+    basic: { vehicleType: 'Sportbike Concept', country: 'Illustrative Reference' },
+    powertrain: {
+      engineType: 'Conceptual Single/Inline Block (illustrative)',
+      displacementCc: 'Unavailable (illustrative)',
+      cooling: 'Air/liquid conceptual radiator',
+    },
+    fuelEnergy: { fuelType: 'Petrol (conceptual)', tankCapacity: 'Unavailable (illustrative)' },
+    transmission: { driveType: 'Rear wheel chain (illustrative)' },
+  },
   sources: [
     {
       id: 'src-conceptual-moto',

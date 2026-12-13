@@ -7,15 +7,23 @@ import { PartInspector } from './components/Inspector/PartInspector';
 import { GestureControlPanel } from './components/Gestures/GestureControlPanel';
 import { VisionUploadModal } from './components/Modals/VisionUploadModal';
 import { AuthSessionModal } from './components/Modals/AuthSessionModal';
+import { AdminDashboardModal } from './components/Admin/AdminDashboardModal';
+import { VehicleLibraryModal } from './components/Library/VehicleLibraryModal';
 import { getVehicleById } from './data/vehicles/catalog';
 import { useViewerStore } from './store/useViewerStore';
 
 export function App() {
   const shellRef = useRef<HTMLDivElement | null>(null);
+  const vehiclesCatalog = useViewerStore((s) => s.vehiclesCatalog);
   const vehicleId = useViewerStore((s) => s.vehicleId);
   const gesturePanelOpen = useViewerStore((s) => s.gesturePanelOpen);
+  const fetchVehiclesCatalog = useViewerStore((s) => s.fetchVehiclesCatalog);
   const setFullscreen = useViewerStore((s) => s.setFullscreen);
-  const vehicle = getVehicleById(vehicleId);
+  const vehicle = getVehicleById(vehicleId, vehiclesCatalog);
+
+  useEffect(() => {
+    void fetchVehiclesCatalog();
+  }, [fetchVehiclesCatalog]);
 
   useEffect(() => {
     const onFsChange = () => {
@@ -83,8 +91,10 @@ export function App() {
         </div>
       </footer>
 
+      <VehicleLibraryModal />
       <VisionUploadModal />
       <AuthSessionModal />
+      <AdminDashboardModal />
     </div>
   );
 }

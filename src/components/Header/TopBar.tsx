@@ -1,18 +1,23 @@
 import React from 'react';
-import { Bike, Camera, Hand, RotateCcw, UserCheck, User } from 'lucide-react';
+import { Bike, Camera, Hand, Layers, RotateCcw, ShieldCheck, UserCheck, User } from 'lucide-react';
 import { getVehicleById } from '../../data/vehicles/catalog';
 import { useViewerStore } from '../../store/useViewerStore';
 
 export const TopBar: React.FC = () => {
+  const vehiclesCatalog = useViewerStore((s) => s.vehiclesCatalog);
   const vehicleId = useViewerStore((s) => s.vehicleId);
   const currentUser = useViewerStore((s) => s.currentUser);
   const gesturePanelOpen = useViewerStore((s) => s.gesturePanelOpen);
+  const libraryOpen = useViewerStore((s) => s.libraryOpen);
   const resetCamera = useViewerStore((s) => s.resetCamera);
   const setVisionModalOpen = useViewerStore((s) => s.setVisionModalOpen);
   const setAuthModalOpen = useViewerStore((s) => s.setAuthModalOpen);
+  const setAdminModalOpen = useViewerStore((s) => s.setAdminModalOpen);
+  const adminModalOpen = useViewerStore((s) => s.adminModalOpen);
   const setGesturePanelOpen = useViewerStore((s) => s.setGesturePanelOpen);
+  const setLibraryOpen = useViewerStore((s) => s.setLibraryOpen);
 
-  const vehicle = getVehicleById(vehicleId);
+  const vehicle = getVehicleById(vehicleId, vehiclesCatalog);
 
   return (
     <header className="topbar">
@@ -45,6 +50,16 @@ export const TopBar: React.FC = () => {
       <div className="top-actions">
         <button
           type="button"
+          className={`action-chip ${libraryOpen ? 'active' : ''}`}
+          aria-pressed={libraryOpen}
+          onClick={() => setLibraryOpen(!libraryOpen)}
+          aria-label="Open vehicle library"
+        >
+          <Layers size={14} />
+          <span>Library</span>
+        </button>
+        <button
+          type="button"
           className={`action-chip ${gesturePanelOpen ? 'active' : ''}`}
           aria-pressed={gesturePanelOpen}
           onClick={() => setGesturePanelOpen(!gesturePanelOpen)}
@@ -61,6 +76,16 @@ export const TopBar: React.FC = () => {
         >
           <Camera size={14} />
           <span>Photo Scan</span>
+        </button>
+        <button
+          type="button"
+          className={`action-chip ${adminModalOpen ? 'active' : ''}`}
+          aria-pressed={adminModalOpen}
+          onClick={() => setAdminModalOpen(true)}
+          aria-label="Open admin vehicle upload studio"
+        >
+          <ShieldCheck size={14} />
+          <span>Admin</span>
         </button>
         <button
           type="button"

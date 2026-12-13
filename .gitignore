@@ -27,6 +27,7 @@ playwright-report/
 *.sqlite
 *.sqlite3
 backend/tmp_uploads/
+backend/storage/
 
 # OS / Editor
 .DS_Store

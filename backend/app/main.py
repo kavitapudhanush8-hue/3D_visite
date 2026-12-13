@@ -5,11 +5,11 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from .api import assistant, auth, health, sessions, vehicles, vision
+from .api import admin, assistant, auth, health, sessions, vehicles, vision
 from .core.config import get_settings
 from .core.security import SecurityHeadersMiddleware
 from .database.seed import seed_initial_data
-from .database.session import Base, SessionLocal, engine
+from .database.session import Base, SessionLocal, engine, ensure_vehicle_columns
 
 logging.basicConfig(
     level=logging.INFO,
@@ -21,6 +21,7 @@ logger = logging.getLogger("vehicle_xray")
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     Base.metadata.create_all(bind=engine)
+    ensure_vehicle_columns(engine)
     db = SessionLocal()
     try:
         seed_initial_data(db)
@@ -44,7 +45,7 @@ def create_app() -> FastAPI:
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,
         allow_credentials=True,
-        allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=["Authorization", "Content-Type"],
     )
 
@@ -63,6 +64,8 @@ def create_app() -> FastAPI:
     app.include_router(assistant.router, prefix="/api")
     app.include_router(vision.router, prefix="/api")
     app.include_router(sessions.router, prefix="/api")
+    app.include_router(admin.router, prefix="/api")
+    app.include_router(admin.assets_router, prefix="/api")
 
     return app
 

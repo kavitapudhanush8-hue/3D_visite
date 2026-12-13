@@ -12,9 +12,11 @@ Base prefix: `/api`
 - `GET /api/auth/me` — Requires `Authorization: Bearer <token>`. Returns current user profile.
 
 ## Vehicles & Components
-- `GET /api/vehicles?limit=20&offset=0` — Paginated vehicle catalog.
+- `GET /api/vehicles?category=&sub_category=&year=&fuel_type=&q=&model_available=&sort_by=model&sort_dir=asc&limit=50&offset=0` — Filtered, sorted, and paginated vehicle catalog returning category, subtype, fuel type, `model_available`, `accuracy`, and structured 6-section `specs`.
 - `GET /api/vehicles/{vehicle_id}` — Single vehicle summary (`404` if missing).
-- `GET /api/vehicles/{vehicle_id}/parts` — Component list for a vehicle.
+- `GET /api/vehicles/{vehicle_id}/details` — Full normalized vehicle details (`vehicle`, `variants`, `assemblies`, `references`, `components`).
+- `GET /api/vehicles/{vehicle_id}/assemblies` — Ordered assembly hierarchy for a vehicle.
+- `GET /api/vehicles/{vehicle_id}/parts` — Component list for a vehicle (including `mesh_names`, `working_principle`, `physical_position`, `maintenance_info`, `common_failures`, `safety_precautions`, `explode_offset`).
 - `GET /api/parts/{part_id}` — Single component record by numeric ID.
 - `GET /api/parts/{part_id}/related` — Connected/related components for that part.
 

@@ -1,0 +1,645 @@
+{
+  "schemaVersion": "1.0.0",
+  "vehicle": {
+    "id": "hyundai-creta",
+    "manufacturer": "Hyundai",
+    "model": "Creta",
+    "year": 2024,
+    "variant": null,
+    "vehicleType": "suv",
+    "powertrainType": "variant-dependent",
+    "assetStatus": "missing",
+    "accuracy": "unverified"
+  },
+  "coordinateSystem": {
+    "upAxis": "Y",
+    "forwardAxis": "-Z",
+    "units": "meters"
+  },
+  "assemblies": [
+    {
+      "id": "exterior",
+      "label": "Exterior & body",
+      "modelPath": "/models/hyundai-creta/exterior.glb",
+      "description": "Body shell, panels, doors and glass",
+      "status": "missing",
+      "required": true
+    },
+    {
+      "id": "powertrain",
+      "label": "Engine & transmission",
+      "modelPath": "/models/hyundai-creta/powertrain.glb",
+      "description": "Variant-specific engine and transmission",
+      "status": "missing",
+      "required": false
+    },
+    {
+      "id": "chassis",
+      "label": "Chassis & suspension",
+      "modelPath": "/models/hyundai-creta/chassis.glb",
+      "description": "Structure, steering and suspension",
+      "status": "missing",
+      "required": false
+    },
+    {
+      "id": "wheels-brakes",
+      "label": "Wheels & brakes",
+      "modelPath": "/models/hyundai-creta/wheels-brakes.glb",
+      "description": "Wheels, tyres and brakes",
+      "status": "missing",
+      "required": false
+    },
+    {
+      "id": "interior",
+      "label": "Interior",
+      "modelPath": "/models/hyundai-creta/interior.glb",
+      "description": "Dashboard, seats, trim and controls",
+      "status": "missing",
+      "required": false
+    },
+    {
+      "id": "electrical",
+      "label": "Electrical & cooling",
+      "modelPath": "/models/hyundai-creta/electrical.glb",
+      "description": "Lighting, battery, cooling and electrical components",
+      "status": "missing",
+      "required": false
+    },
+    {
+      "id": "engine-internals",
+      "label": "Internal engine detail",
+      "modelPath": "/models/hyundai-creta/engine-internals.glb",
+      "description": "Optional detailed internal engine assembly",
+      "status": "missing",
+      "required": false
+    }
+  ],
+  "components": [
+    {
+      "id": "body_shell",
+      "name": "Body shell",
+      "assemblyId": "exterior",
+      "category": "Body",
+      "description": "Main passenger-cell and body structure.",
+      "meshNames": [
+        "Body_Shell"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "bonnet",
+      "name": "Bonnet",
+      "assemblyId": "exterior",
+      "category": "Body",
+      "description": "Covers the front engine compartment.",
+      "meshNames": [
+        "Bonnet"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "front_bumper",
+      "name": "Front bumper",
+      "assemblyId": "exterior",
+      "category": "Body",
+      "description": "Exterior impact and styling assembly.",
+      "meshNames": [
+        "Front_Bumper"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "rear_bumper",
+      "name": "Rear bumper",
+      "assemblyId": "exterior",
+      "category": "Body",
+      "description": "Rear exterior bumper assembly.",
+      "meshNames": [
+        "Rear_Bumper"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "doors",
+      "name": "Doors",
+      "assemblyId": "exterior",
+      "category": "Body",
+      "description": "Provide passenger access and side closure.",
+      "meshNames": [
+        "Doors"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "engine",
+      "name": "Engine assembly",
+      "assemblyId": "powertrain",
+      "category": "Powertrain",
+      "description": "Produces mechanical power in combustion variants.",
+      "meshNames": [
+        "Engine"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "transmission",
+      "name": "Transmission",
+      "assemblyId": "powertrain",
+      "category": "Powertrain",
+      "description": "Transfers engine torque to the driven wheels.",
+      "meshNames": [
+        "Transmission"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "radiator",
+      "name": "Radiator",
+      "assemblyId": "electrical",
+      "category": "Cooling",
+      "description": "Transfers heat from engine coolant to ambient air.",
+      "meshNames": [
+        "Radiator"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "air_intake",
+      "name": "Air intake",
+      "assemblyId": "powertrain",
+      "category": "Air system",
+      "description": "Routes intake air toward the engine.",
+      "meshNames": [
+        "Air_Intake"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "fuel_tank",
+      "name": "Fuel tank",
+      "assemblyId": "powertrain",
+      "category": "Fuel system",
+      "description": "Stores fuel in applicable combustion variants.",
+      "meshNames": [
+        "Fuel_Tank"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "exhaust",
+      "name": "Exhaust system",
+      "assemblyId": "powertrain",
+      "category": "Exhaust",
+      "description": "Routes exhaust gases away from the engine.",
+      "meshNames": [
+        "Exhaust_System"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "front_suspension",
+      "name": "Front suspension",
+      "assemblyId": "chassis",
+      "category": "Suspension",
+      "description": "Supports and controls front wheel movement.",
+      "meshNames": [
+        "Front_Suspension"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "rear_suspension",
+      "name": "Rear suspension",
+      "assemblyId": "chassis",
+      "category": "Suspension",
+      "description": "Supports and controls rear wheel movement.",
+      "meshNames": [
+        "Rear_Suspension"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "steering",
+      "name": "Steering system",
+      "assemblyId": "chassis",
+      "category": "Steering",
+      "description": "Transfers steering input to the front wheels.",
+      "meshNames": [
+        "Steering_System"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "front_wheels",
+      "name": "Front wheels and tyres",
+      "assemblyId": "wheels-brakes",
+      "category": "Wheels",
+      "description": "Front road-contact assemblies.",
+      "meshNames": [
+        "Front_Wheels"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "rear_wheels",
+      "name": "Rear wheels and tyres",
+      "assemblyId": "wheels-brakes",
+      "category": "Wheels",
+      "description": "Rear road-contact assemblies.",
+      "meshNames": [
+        "Rear_Wheels"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "brakes",
+      "name": "Braking system",
+      "assemblyId": "wheels-brakes",
+      "category": "Braking",
+      "description": "Slows the vehicle through friction braking.",
+      "meshNames": [
+        "Braking_System"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "dashboard",
+      "name": "Dashboard",
+      "assemblyId": "interior",
+      "category": "Interior",
+      "description": "Houses driver displays and controls.",
+      "meshNames": [
+        "Dashboard"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "seats",
+      "name": "Seats",
+      "assemblyId": "interior",
+      "category": "Interior",
+      "description": "Provide seating for occupants.",
+      "meshNames": [
+        "Seats"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "12v_battery",
+      "name": "12V battery",
+      "assemblyId": "electrical",
+      "category": "Electrical",
+      "description": "Supplies low-voltage electrical power.",
+      "meshNames": [
+        "Battery_12V"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "alternator",
+      "name": "Alternator",
+      "assemblyId": "electrical",
+      "category": "Electrical",
+      "description": "Generates electrical power in applicable combustion configurations.",
+      "meshNames": [
+        "Alternator"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "piston",
+      "name": "Piston",
+      "assemblyId": "engine-internals",
+      "category": "Engine internals",
+      "description": "Transfers combustion force to the connecting rod.",
+      "meshNames": [
+        "Piston"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "crankshaft",
+      "name": "Crankshaft",
+      "assemblyId": "engine-internals",
+      "category": "Engine internals",
+      "description": "Converts reciprocating motion into rotation.",
+      "meshNames": [
+        "Crankshaft"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    },
+    {
+      "id": "valves",
+      "name": "Valves",
+      "assemblyId": "engine-internals",
+      "category": "Engine internals",
+      "description": "Control intake and exhaust gas flow.",
+      "meshNames": [
+        "Valves"
+      ],
+      "parentId": null,
+      "selectable": true,
+      "xrayEligible": true,
+      "exploded": {
+        "enabled": true,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 0.12
+      },
+      "dataConfidence": "generic-description-needs-vehicle-source-verification"
+    }
+  ],
+  "sourceAndLicense": {
+    "sourceUrl": null,
+    "author": null,
+    "license": null,
+    "attributionRequired": null,
+    "commercialUseAllowed": null,
+    "verificationStatus": "not-yet-provided"
+  },
+  "notes": [
+    "This file is a component mapping template, not a supplied or verified CAD model.",
+    "Mesh names are expected names. Rename or map them to the actual names in your GLB.",
+    "Confirm exact model year, market, trim and powertrain before using vehicle-specific claims.",
+    "Only mark assetStatus ready after loading and inspecting the actual model."
+  ]
+}

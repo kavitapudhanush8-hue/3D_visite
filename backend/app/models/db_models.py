@@ -26,6 +26,7 @@ class User(Base):
     email = Column(String(255), unique=True, nullable=False, index=True)
     username = Column(String(64), nullable=False)
     password_hash = Column(String(255), nullable=False)
+    role = Column(String(24), nullable=False, default="user")
     created_at = Column(DateTime(timezone=True), default=utcnow, nullable=False)
 
     sessions = relationship(
@@ -45,26 +46,107 @@ class Vehicle(Base):
     __tablename__ = "vehicles"
 
     id = Column(String(64), primary_key=True)
-    category = Column(String(32), nullable=False)
-    make = Column(String(80), nullable=False)
-    model = Column(String(120), nullable=False)
-    year = Column(Integer, nullable=True)
+    category = Column(String(32), nullable=False, index=True)
+    sub_category = Column(String(64), nullable=False, default="Concept", index=True)
+    make = Column(String(80), nullable=False, index=True)
+    model = Column(String(120), nullable=False, index=True)
+    year = Column(Integer, nullable=True, index=True)
     variant = Column(String(120), nullable=True)
+    fuel_type = Column(String(40), nullable=False, default="Unavailable", index=True)
+    country = Column(String(80), nullable=True)
     display_name = Column(String(160), nullable=False)
+    short_description = Column(Text, nullable=False, default="")
+    thumbnail_url = Column(String(255), nullable=True)
     accuracy = Column(String(32), nullable=False, default="illustrative")
     accuracy_note = Column(Text, nullable=False)
     asset_url = Column(String(255), nullable=True)
     asset_format = Column(String(32), nullable=False, default="procedural")
+    model_available = Column(Boolean, nullable=False, default=False)
+    is_published = Column(Boolean, nullable=False, default=True)
+    specs_json = Column(Text, nullable=False, default="{}")
+    created_at = Column(DateTime(timezone=True), default=utcnow, nullable=True)
+    updated_at = Column(
+        DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=True
+    )
 
+    variants = relationship(
+        "VehicleVariant", back_populates="vehicle", cascade="all, delete-orphan"
+    )
+    specifications = relationship(
+        "VehicleSpecification", back_populates="vehicle", cascade="all, delete-orphan"
+    )
+    assemblies = relationship(
+        "Assembly", back_populates="vehicle", cascade="all, delete-orphan"
+    )
     components = relationship(
         "Component", back_populates="vehicle", cascade="all, delete-orphan"
+    )
+    assets = relationship(
+        "VehicleAsset", back_populates="vehicle", cascade="all, delete-orphan"
     )
     documents = relationship(
         "Document", back_populates="vehicle", cascade="all, delete-orphan"
     )
+    references = relationship(
+        "Reference", back_populates="vehicle", cascade="all, delete-orphan"
+    )
     assembly_steps = relationship(
         "AssemblyStep", back_populates="vehicle", cascade="all, delete-orphan"
     )
+
+
+class VehicleVariant(Base):
+    __tablename__ = "vehicle_variants"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    vehicle_id = Column(
+        String(64), ForeignKey("vehicles.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    variant_name = Column(String(120), nullable=False)
+    year = Column(Integer, nullable=True)
+    fuel_type = Column(String(40), nullable=False, default="Unavailable")
+    transmission = Column(String(120), nullable=True)
+    is_default = Column(Boolean, nullable=False, default=False)
+
+    vehicle = relationship("Vehicle", back_populates="variants")
+
+
+class VehicleSpecification(Base):
+    __tablename__ = "vehicle_specifications"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    vehicle_id = Column(
+        String(64), ForeignKey("vehicles.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    section = Column(String(48), nullable=False, index=True)
+    spec_key = Column(String(64), nullable=False)
+    label = Column(String(120), nullable=False)
+    value = Column(String(255), nullable=False)
+    unit = Column(String(40), nullable=True)
+    accuracy = Column(String(32), nullable=False, default="unavailable")
+    reference_id = Column(Integer, ForeignKey("references.id", ondelete="SET NULL"), nullable=True)
+
+    vehicle = relationship("Vehicle", back_populates="specifications")
+
+
+class Assembly(Base):
+    __tablename__ = "assemblies"
+    __table_args__ = (
+        UniqueConstraint("vehicle_id", "assembly_key", name="uq_vehicle_assembly_key"),
+    )
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    vehicle_id = Column(
+        String(64), ForeignKey("vehicles.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    assembly_key = Column(String(64), nullable=False)
+    name = Column(String(120), nullable=False)
+    parent_assembly_key = Column(String(64), nullable=True)
+    sort_order = Column(Integer, nullable=False, default=0)
+    description = Column(Text, nullable=False, default="")
+
+    vehicle = relationship("Vehicle", back_populates="assemblies")
+    components = relationship("Component", back_populates="assembly")
 
 
 class Component(Base):
@@ -77,20 +159,113 @@ class Component(Base):
     vehicle_id = Column(
         String(64), ForeignKey("vehicles.id", ondelete="CASCADE"), nullable=False, index=True
     )
+    assembly_id = Column(
+        Integer, ForeignKey("assemblies.id", ondelete="SET NULL"), nullable=True, index=True
+    )
     part_key = Column(String(64), nullable=False, index=True)
     name = Column(String(120), nullable=False)
     group_name = Column(String(80), nullable=False)
     kind = Column(String(40), nullable=False)
     parent_part_key = Column(String(64), nullable=True)
+    mesh_names_json = Column(Text, default="[]", nullable=False)
     description = Column(Text, nullable=False)
     primary_function = Column(Text, nullable=False)
+    working_principle = Column(Text, default="", nullable=False)
+    physical_position = Column(String(200), default="", nullable=False)
+    maintenance_info = Column(Text, default="Unavailable (OEM service manual required)", nullable=False)
+    common_failures = Column(Text, default="Unavailable (OEM service manual required)", nullable=False)
+    safety_precautions = Column(Text, default="Consult qualified technician and OEM documentation.", nullable=False)
     material = Column(String(120), nullable=False)
     material_verified = Column(Boolean, default=False, nullable=False)
     accuracy = Column(String(32), default="illustrative", nullable=False)
+    explode_offset_json = Column(Text, default="[0, 0.35, 0]", nullable=False)
     related_ids_json = Column(Text, default="[]", nullable=False)
     specifications_json = Column(Text, default="[]", nullable=False)
 
     vehicle = relationship("Vehicle", back_populates="components")
+    assembly = relationship("Assembly", back_populates="components")
+    spec_rows = relationship(
+        "ComponentSpecification", back_populates="component", cascade="all, delete-orphan"
+    )
+    assets = relationship(
+        "ComponentAsset", back_populates="component", cascade="all, delete-orphan"
+    )
+
+
+class ComponentSpecification(Base):
+    __tablename__ = "component_specifications"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    component_id = Column(
+        Integer, ForeignKey("components.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    label = Column(String(120), nullable=False)
+    value = Column(String(255), nullable=False)
+    unit = Column(String(40), nullable=True)
+    verified = Column(Boolean, nullable=False, default=False)
+    reference_id = Column(Integer, ForeignKey("references.id", ondelete="SET NULL"), nullable=True)
+
+    component = relationship("Component", back_populates="spec_rows")
+
+
+class ComponentRelationship(Base):
+    __tablename__ = "component_relationships"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    vehicle_id = Column(
+        String(64), ForeignKey("vehicles.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    source_part_key = Column(String(64), nullable=False, index=True)
+    target_part_key = Column(String(64), nullable=False, index=True)
+    relationship_type = Column(String(48), nullable=False, default="connected_to")
+
+
+class VehicleAsset(Base):
+    __tablename__ = "vehicle_assets"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    vehicle_id = Column(
+        String(64), ForeignKey("vehicles.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    asset_type = Column(String(32), nullable=False)  # 3d_model | image | manual
+    file_format = Column(String(24), nullable=False)
+    file_url = Column(String(255), nullable=False)
+    file_size_bytes = Column(Integer, nullable=True)
+    validation_status = Column(String(32), nullable=False, default="validated")
+    notes = Column(Text, default="", nullable=False)
+    created_at = Column(DateTime(timezone=True), default=utcnow, nullable=False)
+
+    vehicle = relationship("Vehicle", back_populates="assets")
+
+
+class ComponentAsset(Base):
+    __tablename__ = "component_assets"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    component_id = Column(
+        Integer, ForeignKey("components.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    mesh_node_id = Column(String(120), nullable=False)
+    asset_url = Column(String(255), nullable=True)
+
+    component = relationship("Component", back_populates="assets")
+
+
+class Reference(Base):
+    __tablename__ = "references"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    vehicle_id = Column(
+        String(64), ForeignKey("vehicles.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    title = Column(String(200), nullable=False)
+    url = Column(String(255), nullable=True)
+    section = Column(String(160), nullable=True)
+    publisher = Column(String(120), nullable=True)
+    source_type = Column(String(48), nullable=False, default="illustrative")
+    verified = Column(Boolean, nullable=False, default=False)
+
+    vehicle = relationship("Vehicle", back_populates="references")
 
 
 class Document(Base):
@@ -159,6 +334,19 @@ class InspectionSession(Base):
     created_at = Column(DateTime(timezone=True), default=utcnow, nullable=False)
 
     user = relationship("User", back_populates="sessions")
+
+
+class UploadRecord(Base):
+    __tablename__ = "upload_records"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    vehicle_id = Column(String(64), nullable=True, index=True)
+    asset_type = Column(String(32), nullable=False)
+    filename = Column(String(200), nullable=False)
+    status = Column(String(32), nullable=False, default="validated")
+    notes = Column(Text, default="", nullable=False)
+    created_at = Column(DateTime(timezone=True), default=utcnow, nullable=False)
 
 
 class AIConversation(Base):
